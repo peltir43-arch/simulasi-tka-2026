@@ -184,7 +184,7 @@ function renderLB(){
   const data=(db?rows:local).filter(r=>(r.mapel||"indo")===mapel).sort((a,b)=>b.skor-a.skor||a.waktu-b.waktu||a.ts-b.ts).slice(0,20);
   document.querySelectorAll(".lb").forEach(el=>{
     el.textContent="";
-    if(el.previousElementSibling)el.previousElementSibling.textContent="🏆 Leaderboard · "+BANK[mapel].n;
+    if(el.previousElementSibling)el.previousElementSibling.textContent="🏆 Leaderboard · "+BANK[mapel].n+(db?" · bersama":" · hanya di perangkat ini");
     if(!data.length){const p=document.createElement("p");p.className="mu";p.textContent="Belum ada skor. Jadilah yang pertama!";el.appendChild(p);return}
     const t=document.createElement("table");
     t.innerHTML="<tr><th>#</th><th>Nama</th><th>Skor</th><th>Benar</th><th>Waktu</th></tr>";
